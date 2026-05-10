@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>家电管家百科 - 专业家用电器保养知识平台</title>
+  <meta name="description" content="冰箱、洗衣机、空调、油烟机、热水器专业保养指南，延长家电寿命，降低维修成本">
+  <link rel="canonical" href="https://jiadianguanjia.com/">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: { DEFAULT: '#2563EB', dark: '#1D4ED8', light: '#DBEAFE' },
+            accent: '#F59E0B',
+            success: '#10B981',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- 自定义样式 -->
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "家电管家百科",
+    "description": "专业家用电器保养知识平台",
+    "url": "https://jiadianguanjia.com/"
+  }
+  </script>
+</head>
+<body class="bg-gray-50">
+
+  <!-- ===== 导航栏 ===== -->
+  <nav id="navbar" class="bg-white border-b border-gray-100 sticky top-0 z-50 transition-shadow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center space-x-2">
+          <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+          <span class="text-xl font-bold text-gray-900">家电管家百科</span>
+        </a>
+
+        <!-- 桌面导航 -->
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="refrigerator.html" class="text-gray-600 hover:text-primary transition-colors">冰箱</a>
+          <a href="washing-machine.html" class="text-gray-600 hover:text-primary transition-colors">洗衣机</a>
+          <a href="air-conditioner.html" class="text-gray-600 hover:text-primary transition-colors">空调</a>
+          <a href="range-hood.html" class="text-gray-600 hover:text-primary transition-colors">油烟机</a>
+          <a href="water-heater.html" class="text-gray-600 hover:text-primary transition-colors">热水器</a>
+        </div>
+
+        <!-- 搜索框 -->
+        <div class="hidden md:block relative">
+          <input 
+            type="text" 
+            id="search-input" 
+            placeholder="搜索家电保养知识..." 
+            class="w-64 pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm"
+          >
+          <svg class="absolute left-3 top-2.5 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <div id="search-results" class="absolute top-full left-0 right-0 bg-white border border-gray-200 rounded-lg shadow-lg mt-2 hidden z-50 overflow-hidden"></div>
+        </div>
+
+        <!-- 移动端菜单按钮 -->
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg hover:bg-gray-100">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 移动端菜单 -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+      <div class="px-4 py-3 space-y-2">
+        <a href="refrigerator.html" class="block px-3 py-2 rounded-lg hover:bg-gray-50 text-gray-700">冰箱养护</a>
+        <a href="washing-machine.html" class="block px-3 py-2 rounded-lg hover:bg-gray-50 text-gray-700">洗衣机清洁</a>
+        <a href="air-conditioner.html" class="block px-3 py-2 rounded-lg hover:bg-gray-50 text-gray-700">空调保养</a>
+        <a href="range-hood.html" class="block px-3 py-2 rounded-lg hover:bg-gray-50 text-gray-700">油烟机维护</a>
+        <a href="water-heater.html" class="block px-3 py-2 rounded-lg hover:bg-gray-50 text-gray-700">热水器养护</a>
+        <div class="pt-2 border-t border-gray-100">
+          <input 
+            type="text" 
+            id="mobile-search-input" 
+            placeholder="搜索保养知识..." 
+            class="w-full pl-4 pr-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 text-sm"
+          >
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== Hero 区 ===== -->
+  <section class="relative bg-gradient-to-br from-primary/5 to-primary-light/50 overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="assets/images/hero-bg.jpg" alt="家电管家百科 - 专业家用电器保养" class="w-full h-full object-cover opacity-20">
+      <div class="absolute inset-0 bg-gradient-to-r from-white/90 via-white/70 to-transparent"></div>
+    </div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+      <div class="max-w-2xl">
+        <h1 class="text-4xl lg:text-5xl font-bold text-gray-900 leading-tight mb-4">
+          让每一台家电<br>
+          <span class="text-primary">都被温柔以待</span>
+        </h1>
+        <p class="text-lg lg:text-xl text-gray-600 mb-8 leading-relaxed">
+          冰箱、洗衣机、空调、油烟机、热水器 —— 专业保养指南，让家电多用5年
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#categories" class="inline-flex items-center px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary-dark transition-colors font-medium shadow-lg shadow-primary/25">
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+            </svg>
+            开始保养
+          </a>
+          <a href="#guides" class="inline-flex items-center px-6 py-3 bg-white text-gray-700 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors font-medium">
+            热门指南
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 品类导航卡 ===== -->
+  <section id="categories" class="py-16 lg:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-gray-900 mb-3">家电保养品类</h2>
+        <p class="text-gray-500 max-w-xl mx-auto">覆盖家庭最常见的5类大家电，从日常清洁到深度保养，一站式解决</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+        <!-- 冰箱 -->
+        <a href="refrigerator.html" class="group bg-white rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden card-hover border border-gray-100">
+          <div class="relative h-40 overflow-hidden">
+            <img src="assets/images/refrigerator.jpg" alt="冰箱养护指南" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+            <div class="absolute bottom-3 left-3 right-3">
+              <span class="inline-flex items-center px-2.5 py-1 bg-white/90 rounded-md text-xs font-medium text-gray-700">5个保养步骤</span>
+            </div>
+          </div>
+          <div class="p-5">
+            <div class="flex items-center mb-2">
+              <svg class="w-5 h-5 text-primary mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+              </svg>
+              <h3 class="font-semibold text-gray-900">冰箱养护</h3>
+            </div>
+            <p class="text-sm text-gray-500 leading-relaxed">除霜、除味、密封条保养</p>
+          </div>
+        </a>
+
+        <!-- 洗衣机 -->
+        <a href="washing-machine.html" class="group bg-white rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden card-hover border border-gray-100">
+          <div class="relative h-40 overflow-hidden">
+            <img src="assets/images/washing-machine.jpg" alt="洗衣机清洁指南" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+            <div class="absolute bottom-3 left-3 right-3">
+              <span class="inline-flex items-center px-2.5 py-1 bg-white/90 rounded-md text-xs font-medium text-gray-700">4个保养步骤</span>
+            </div>
+          </div>
+          <div class="p-5">
+            <div class="flex items-center mb-2">
+              <svg class="w-5 h-5 text-primary mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              <h3 class="font-semibold text-gray-900">洗衣机清洁</h3>
+            </div>
+            <p class="text-sm text-gray-500 leading-relaxed">内筒清洗、滤网清理、除菌</p>
+          </div>
+        </a>
+
+        <!-- 空调 -->
+        <a href="air-conditioner.html" class="group bg-white rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden card-hover border border-gray-100">
+          <div class="relative h-40 overflow-hidden">
+            <img src="assets/images/air-conditioner.jpg" alt="空调保养指南" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+            <div class="absolute bottom-3 left-3 right-3">
+              <span class="inline-flex items-center px-2.5 py-1 bg-white/90 rounded-md text-xs font-medium text-gray-700">4个保养步骤</span>
+            </div>
+          </div>
+          <div class="p-5">
+            <div class="flex items-center mb-2">
+              <svg class="w-5 h-5 text-primary mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"/>
+              </svg>
+              <h3 class="font-semibold text-gray-900">空调保养</h3>
+            </div>
+            <p class="text-sm text-gray-500 leading-relaxed">滤网清洗、散热片清洁、换季维护</p>
+          </div>
+        </a>
+
+        <!-- 油烟机 -->
+        <a href="range-hood.html" class="group bg-white rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden card-hover border border-gray-100">
+          <div class="relative h-40 overflow-hidden">
+            <img src="assets/images/range-hood.jpg" alt="油烟机维护指南" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+            <div class="absolute bottom-3 left-3 right-3">
+              <span class="inline-flex items-center px-2.5 py-1 bg-white/90 rounded-md text-xs font-medium text-gray-700">5个保养步骤</span>
+            </div>
+          </div>
+          <div class="p-5">
+            <div class="flex items-center mb-2">
+              <svg class="w-5 h-5 text-primary mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
+              </svg>
+              <h3 class="font-semibold text-gray-900">油烟机维护</h3>
+            </div>
+            <p class="text-sm text-gray-500 leading-relaxed">油网清洗、叶轮清洁、管道检查</p>
+          </div>
+        </a>
+
+        <!-- 热水器 -->
+        <a href="water-heater.html" class="group bg-white rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden card-hover border border-gray-100">
+          <div class="relative h-40 overflow-hidden">
+            <img src="assets/images/water-heater.jpg" alt="热水器养护指南" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+            <div class="absolute bottom-3 left-3 right-3">
+              <span class="inline-flex items-center px-2.5 py-1 bg-white/90 rounded-md text-xs font-medium text-gray-700">4个保养步骤</span>
+            </div>
+          </div>
+          <div class="p-5">
+            <div class="flex items-center mb-2">
+              <svg class="w-5 h-5 text-primary mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/>
+              </svg>
+              <h3 class="font-semibold text-gray-900">热水器养护</h3>
+            </div>
+            <p class="text-sm text-gray-500 leading-relaxed">除垢、泄压阀检查、镁棒更换</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 热门保养指南 ===== -->
+  <section id="guides" class="py-16 lg:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-gray-900 mb-3">热门保养指南</h2>
+        <p class="text-gray-500 max-w-xl mx-auto">精选6篇最受欢迎的保养教程，助你轻松上手</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- 指南 1 -->
+        <article class="bg-gray-50 rounded-xl p-6 hover:bg-white hover:shadow-lg transition-all duration-300 border border-gray-100">
+          <div class="flex items-start justify-between mb-4">
+            <span class="inline-flex items-center px-2.5 py-1 bg-primary-light text-primary rounded-md text-xs font-medium">冰箱</span>
+            <span class="text-xs text-gray-400">12.5k 阅读</span>
+          </div>
+          <h3 class="font-semibold text-gray-900 mb-2 leading-snug">
+            <a href="refrigerator.html" class="hover:text-primary transition-colors">冰箱除味：5种天然方法，不花一分钱</a>
+          </h3>
+          <p class="text-sm text-gray-500 leading-relaxed mb-4">活性炭、柠檬片、小苏打...利用家中常见物品，轻松去除冰箱异味，让食物保持新鲜。</p>
+          <a href="refrigerator.html" class="inline-flex items-center text-sm text-primary font-medium hover:underline">
+            阅读全文
+            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </article>
+
+        <!-- 指南 2 -->
+        <article class="bg-gray-50 rounded-xl p-6 hover:bg-white hover:shadow-lg transition-all duration-300 border border-gray-100">
+          <div class="flex items-start justify-between mb-4">
+            <span class="inline-flex items-center px-2.5 py-1 bg-purple-100 text-purple-700 rounded-md text-xs font-medium">洗衣机</span>
+            <span class="text-xs text-gray-400">10.2k 阅读</span>
+          </div>
+          <h3 class="font-semibold text-gray-900 mb-2 leading-snug">
+            <a href="washing-machine.html" class="hover:text-primary transition-colors">洗衣机内筒清洗：每月一次，衣服不再越洗越脏</a>
+          </h3>
+          <p class="text-sm text-gray-500 leading-relaxed mb-4">筒自洁功能正确使用、专业清洁剂使用步骤，彻底告别内筒霉菌和异味。</p>
+          <a href="washing-machine.html" class="inline-flex items-center text-sm text-primary font-medium hover:underline">
+            阅读全文
+            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </article>
+
+        <!-- 指南 3 -->
+        <article class="bg-gray-50 rounded-xl p-6 hover:bg-white hover:shadow-lg transition-all duration-300 border border-gray-100">
+          <div class="flex items-start justify-between mb-4">
+            <span class="inline-flex items-center px-2.5 py-1 bg-cyan-100 text-cyan-700 rounded-md text-xs font-medium">空调</span>
+            <span class="text-xs text-gray-400">9.8k 阅读</span>
+          </div>
+          <h3 class="font-semibold text-gray-900 mb-2 leading-snug">
+            <a href="air-conditioner.html" class="hover:text-primary transition-colors">空调滤网清洗：3分钟搞定，制冷效果提升30%</a>
+          </h3>
+          <p class="text-sm text-gray-500 leading-relaxed mb-4">换季必做的滤网清洗，简单三步操作，显著提升制冷效果，还能省电。</p>
+          <a href="air-conditioner.html" class="inline-flex items-center text-sm text-primary font-medium hover:underline">
+            阅读全文
+            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </article>
+
+        <!-- 指南 4 -->
+        <article class="bg-gray-50 rounded-xl p-6 hover:bg-white hover:shadow-lg transition-all duration-300 border border-gray-100">
+          <div class="flex items-start justify-between mb-4">
+            <span class="inline-flex items-center px-2.5 py-1 bg-orange-100 text-orange-700 rounded-md text-xs font-medium">油烟机</span>
+            <span class="text-xs text-gray-400">8.6k 阅读</span>
+          </div>
+          <h3 class="font-semibold text-gray-900 mb-2 leading-snug">
+            <a href="range-hood.html" class="hover:text-primary transition-colors">油烟机深度清洁：周末1小时，告别黏腻油垢</a>
+          </h3>
+          <p class="text-sm text-gray-500 leading-relaxed mb-4">油网拆卸、叶轮清洁、止逆阀检查...手把手教你全面清洁油烟机。</p>
+          <a href="range-hood.html" class="inline-flex items-center text-sm text-primary font-medium hover:underline">
+            阅读全文
+            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </article>
+
+        <!-- 指南 5 -->
+        <article class="bg-gray-50 rounded-xl p-6 hover:bg-white hover:shadow-lg transition-all duration-300 border border-gray-100">
+          <div class="flex items-start justify-between mb-4">
+            <span class="inline-flex items-center px-2.5 py-1 bg-red-100 text-red-700 rounded-md text-xs font-medium">热水器</span>
+            <span class="text-xs text-gray-400">7.3k 阅读</span>
+          </div>
+          <h3 class="font-semibold text-gray-900 mb-2 leading-snug">
+            <a href="water-heater.html" class="hover:text-primary transition-colors">热水器除垢：水垢少了，电费省了，洗澡更舒服</a>
+          </h3>
+          <p class="text-sm text-gray-500 leading-relaxed mb-4">电热水器排污、镁棒更换、燃气热水器燃烧室检查，全面除垢攻略。</p>
+          <a href="water-heater.html" class="inline-flex items-center text-sm text-primary font-medium hover:underline">
+            阅读全文
+            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </article>
+
+        <!-- 指南 6 -->
+        <article class="bg-gray-50 rounded-xl p-6 hover:bg-white hover:shadow-lg transition-all duration-300 border border-gray-100">
+          <div class="flex items-start justify-between mb-4">
+            <span class="inline-flex items-center px-2.5 py-1 bg-green-100 text-green-700 rounded-md text-xs font-medium">综合</span>
+            <span class="text-xs text-gray-400">15.1k 阅读</span>
+          </div>
+          <h3 class="font-semibold text-gray-900 mb-2 leading-snug">
+            <a href="#calendar" class="hover:text-primary transition-colors">家电保养周期表：一张表搞定全年养护计划</a>
+          </h3>
+          <p class="text-sm text-gray-500 leading-relaxed mb-4">按月/按季/按年的完整保养计划，订阅提醒不再错过任何保养时机。</p>
+          <a href="#calendar" class="inline-flex items-center text-sm text-primary font-medium hover:underline">
+            阅读全文
+            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 保养日历入口 ===== -->
+  <section id="calendar" class="py-16 lg:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-gradient-to-r from-primary to-primary-dark rounded-2xl p-8 lg:p-12 text-center text-white">
+        <svg class="w-16 h-16 mx-auto mb-6 text-white/80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+        </svg>
+        <h2 class="text-3xl font-bold mb-4">家电保养日历</h2>
+        <p class="text-blue-100 max-w-xl mx-auto mb-8 text-lg">
+          订阅保养提醒，不再错过任何家电的保养时机。我们根据季节和家电类型，为你推送最及时的保养建议。
+        </p>
+        <form class="flex flex-col sm:flex-row gap-3 justify-center max-w-md mx-auto" onsubmit="event.preventDefault(); alert('感谢您的订阅！保养提醒功能即将上线。');">
+          <input 
+            type="email" 
+            placeholder="输入你的邮箱地址" 
+            required
+            class="flex-1 px-4 py-3 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-white/50"
+          >
+          <button type="submit" class="px-6 py-3 bg-white text-primary font-semibold rounded-lg hover:bg-blue-50 transition-colors">
+            免费订阅
+          </button>
+        </form>
+        <p class="text-blue-200 text-sm mt-4">已有 3,200+ 家庭订阅</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 页脚 ===== -->
+  <footer class="bg-gray-900 text-gray-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+        <div class="col-span-1 md:col-span-1">
+          <a href="index.html" class="flex items-center space-x-2 mb-4">
+            <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+            <span class="text-xl font-bold text-white">家电管家百科</span>
+          </a>
+          <p class="text-sm text-gray-400 leading-relaxed">
+            专业的家用电器保养知识平台，帮助你延长家电寿命、降低维修成本。
+          </p>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold mb-4">保养品类</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="refrigerator.html" class="hover:text-white transition-colors">冰箱养护</a></li>
+            <li><a href="washing-machine.html" class="hover:text-white transition-colors">洗衣机清洁</a></li>
+            <li><a href="air-conditioner.html" class="hover:text-white transition-colors">空调保养</a></li>
+            <li><a href="range-hood.html" class="hover:text-white transition-colors">油烟机维护</a></li>
+            <li><a href="water-heater.html" class="hover:text-white transition-colors">热水器养护</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold mb-4">关于我们</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#" class="hover:text-white transition-colors">关于家电管家</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">内容审核标准</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">隐私政策</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">使用条款</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold mb-4">联系方式</h4>
+          <ul class="space-y-2 text-sm">
+            <li class="flex items-center">
+              <svg class="w-4 h-4 mr-2 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+              contact@jiadianguanjia.com
+            </li>
+            <li class="flex items-center">
+              <svg class="w-4 h-4 mr-2 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              工作日 9:00-18:00
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-gray-800 pt-8 flex flex-col sm:flex-row justify-between items-center">
+        <p class="text-sm text-gray-500">
+          &copy; <span id="current-year"></span> 家电管家百科. 保留所有权利.
+        </p>
+        <p class="text-sm text-gray-500 mt-2 sm:mt-0">
+          <a href="https://beian.miit.gov.cn/" target="_blank" class="hover:text-gray-400">京ICP备XXXXXXXX号</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
